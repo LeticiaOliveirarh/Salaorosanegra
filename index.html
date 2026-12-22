@@ -240,11 +240,11 @@ h1,h2,h3{font-family:Belleza,Georgia,serif;font-weight:400;line-height:1.02}
 <style>
 .mega{padding:clamp(72px,8vw,124px) var(--g);display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:clamp(28px,5vw,80px);align-items:center}
 .mega .duas{order:-1;align-items:start}.mega .duas img{aspect-ratio:2/3;object-position:50% 0}
-.mega .duas img+img{margin-top:clamp(32px,4.5vw,72px)}
+.mega .duas figure+figure{margin-top:clamp(32px,4.5vw,72px)}
 .mega .txt{display:flex;flex-direction:column;align-items:flex-start;gap:24px}.mega h2{font-size:clamp(46px,6.2vw,100px)}
 @media(max-width:760px){.mega{grid-template-columns:minmax(0,1fr)}.mega .duas{order:0}}
 </style>
-<section class="mega tx-palet" id="mega-hair"><div class="txt"><h2><a class="ver" href="/trabalhos#mega-hair">Mega hair<svg class="seta" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a></h2><p>Para quem quer mais comprimento e volume. O cabelo já está incluso, mas você também pode levar o seu.</p><a class="botao" href="https://wa.me/5531999626577?text=Oi!%20Quero%20saber%20sobre%20mega%20hair."><svg class="ic" aria-hidden="true"><use href="#i-wa"/></svg>Quero mega hair</a></div><div class="duas"><img src="img/mega-curto.webp" srcset="img/mega-curto-p.webp 560w, img/mega-curto.webp 1000w" sizes="(max-width:760px) 45vw, 28vw" width="1000" height="1667" loading="lazy" alt="Cabelo castanho liso e curto, visto de costas"><img src="img/mega-longo.webp" srcset="img/mega-longo-p.webp 560w, img/mega-longo.webp 1000w" sizes="(max-width:760px) 45vw, 28vw" width="1000" height="1667" loading="lazy" alt="Cabelo castanho longo e ondulado, visto de costas"></div></section>
+<section class="mega tx-palet" id="mega-hair"><div class="txt"><h2><a class="ver" href="/trabalhos#mega-hair">Mega hair<svg class="seta" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a></h2><p>Para quem quer mais comprimento e volume. O cabelo já está incluso, mas você também pode levar o seu.</p><a class="botao" href="https://wa.me/5531999626577?text=Oi!%20Quero%20saber%20sobre%20mega%20hair."><svg class="ic" aria-hidden="true"><use href="#i-wa"/></svg>Quero mega hair</a></div><div class="duas"><figure><img src="img/mega-curto.webp" srcset="img/mega-curto-p.webp 560w, img/mega-curto.webp 1000w" sizes="(max-width:760px) 45vw, 28vw" width="1000" height="1667" loading="lazy" alt="Cabelo castanho liso e curto, visto de costas, antes do mega hair"><figcaption>Antes</figcaption></figure><figure><img src="img/mega-longo.webp" srcset="img/mega-longo-p.webp 560w, img/mega-longo.webp 1000w" sizes="(max-width:760px) 45vw, 28vw" width="1000" height="1667" loading="lazy" alt="Cabelo castanho longo e ondulado, visto de costas, depois do mega hair"><figcaption>Depois</figcaption></figure></div></section>
 
 <!-- 6. Noivas, maquiagem e acessórios -->
 <style>
@@ -371,7 +371,7 @@ body{padding-bottom:60px;background:linear-gradient(var(--marrom),var(--marrom))
 const raiz=document.documentElement,parado=matchMedia('(prefers-reduced-motion:reduce)').matches;
 if(!parado&&'IntersectionObserver' in window){
 const marca=(sel,c)=>document.querySelectorAll(sel).forEach(e=>{e.classList.add(c);const v=[...e.parentElement.children].filter(x=>x.classList.contains(c));e.style.setProperty('--n',v.indexOf(e))});
-marca('.marca>*,.historia .texto,.historia figure,.equipe>div,.simbolo>p,.cab>*,.grade>*,.cachos>div>:not(.traco),.entrelace .txt>*,.mega .txt>*,.mega .duas img,.duas figure,.maquiagem>div>*,.quatro figure,.servicos .txt>*,.servicos li,.tratos .cab>*,.trato,.ajuda>div,.siga>:not(.traco),.endereco .txt>*,.abertura h1 span,.abertura .convite>*','sobe');
+marca('.marca>*,.historia .texto,.historia figure,.equipe>div,.simbolo>p,.cab>*,.grade>*,.cachos>div>:not(.traco),.entrelace .txt>*,.mega .txt>*,.mega .duas figure,.duas figure,.maquiagem>div>*,.quatro figure,.servicos .txt>*,.servicos li,.tratos .cab>*,.trato,.ajuda>div,.siga>:not(.traco),.endereco .txt>*,.abertura h1 span,.abertura .convite>*','sobe');
 marca('.abertura>img,.equipe>img,.cachos>img,.maquiagem>img,.look img','abre-foto');
 raiz.classList.add('anima');
 const olho=new IntersectionObserver(l=>l.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visto');olho.unobserve(e.target)}}),{threshold:.12});
