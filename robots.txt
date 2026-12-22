@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://salaorosanegra.pages.dev/sitemap.xml
