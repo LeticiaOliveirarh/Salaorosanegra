@@ -97,24 +97,30 @@ body .barra{display:none!important}
 <style>
 .topo{position:sticky;top:0;z-index:5;background:var(--cru);display:flex;align-items:center;gap:28px;min-height:var(--topo);padding:0 var(--g)}
 .topo .nome{display:flex;align-items:center;min-height:44px}.topo .nome img{width:206px;height:auto}
-.topo nav{display:flex;gap:clamp(14px,1.75vw,30px);margin:0 auto}
+.topo nav{display:flex;flex:none;gap:clamp(14px,1.25vw,30px);margin:0 auto}
 .topo nav a{font-weight:400;font-size:17px;text-decoration:none;padding:12px 0;white-space:nowrap}
-.topo nav a:hover{color:var(--ferrugem)}
+.topo nav a:hover,.sub summary:hover{color:var(--ferrugem)}
+.sub{position:relative}.sub summary{display:flex;align-items:center;gap:8px;padding:12px 0;font-weight:400;font-size:17px;white-space:nowrap;cursor:pointer;list-style:none}.sub summary::-webkit-details-marker{display:none}
+.sub summary::after{content:"+";font:300 22px/1 Outfit,sans-serif;color:var(--ferrugem)}.sub[open] summary::after{content:"\2212"}
+.sub div{position:absolute;top:100%;left:-28px;display:grid;width:max-content;padding:14px 28px 18px;background:var(--cru);border:1px solid #3B231833}.topo .sub div a{padding:9px 0}
 .topo .botao{min-height:46px;padding:0 24px}
 .insta{display:grid;place-items:center;width:46px;height:46px}.insta .ic{width:26px;height:26px}.insta:hover{color:var(--ferrugem)}
 .topo .insta{margin-right:-12px}
-.abre{display:none}
-@media(max-width:1320px){
+.abre,.topo .zap{display:none}
+@media(max-width:1439px){
 .topo{gap:8px}.topo .insta{margin-right:0}.topo .nome{margin-right:auto}
 .abre{display:grid;place-items:center;width:46px;height:46px;margin-right:-11px;padding:0;border:0;background:none;color:inherit;cursor:pointer}
 .topo nav{display:none;position:absolute;top:100%;left:0;right:0;margin:0;flex-direction:column;gap:0;background:var(--cru);padding:8px var(--g) 32px;height:calc(100dvh - var(--topo));overflow:auto}
 .topo.aberto nav{display:flex}
-.topo nav a{font:32px/1.1 Belleza,Georgia,serif;padding:14px 0}}
-@media(max-width:640px){.topo .nome img{width:166px}.topo .botao{display:none}}
+.topo nav a,.sub summary{font:32px/1.1 Belleza,Georgia,serif;padding:14px 0}
+.sub summary{justify-content:space-between}.sub summary::after{font-size:32px}
+.sub div{position:static;width:auto;padding:2px 0 0 20px;border:0;border-left:1px solid var(--ferrugem);margin:4px 0 12px}.topo .sub div a{font:400 20px/1.3 Outfit,sans-serif;padding:11px 0}}
+@media(max-width:640px){.topo{gap:2px}.topo .nome{min-width:0}.topo .nome img{width:166px}.topo .botao{display:none}.topo .zap{display:grid}}
 </style>
 <header class="topo" id="topo">
 <a class="nome" href="/#inicio"><img src="img/logo-horizontal.webp" width="620" height="233" alt="Rosa Negra Espaço de Beleza, início"></a>
-<nav id="menu" aria-label="Seções do site"><a href="/#trancas">Tranças</a><a href="/#cachos">Com cachos</a><a href="/#entrelace">Entrelace</a><a href="/noivas">Noivas</a><a href="/#maquiagem">Maquiagem</a><a href="/trabalhos" aria-current="page">Trabalhos</a><a href="/#historia">Nossa história</a><a href="/#endereco">Endereço</a></nav>
+<nav id="menu" aria-label="Seções do site"><details class="sub" id="sub"><summary>Serviços</summary><div><a href="/#trancas">Tranças</a><a href="/#cachos">Tranças com cachos</a><a href="/#entrelace">Entrelace</a><a href="/#mega-hair">Mega hair</a><a href="/#maquiagem">Maquiagem</a><a href="/trabalhos#unhas">Manicure</a><a href="/#tratamentos">Protocolos de tratamento</a><a href="/#servicos">Outros serviços</a></div></details><a href="/noivas">Noivas</a><a href="/trabalhos" aria-current="page">Fotos dos trabalhos</a><a href="/#historia">Nossa história</a><a href="/#agendar">Como agendar</a><a href="/#duvidas">Dúvidas frequentes</a><a href="/#endereco">Endereço</a></nav>
+<a class="insta zap" href="https://wa.me/5531999626577?text=Oi!%20Quero%20agendar%20um%20hor%C3%A1rio." aria-label="WhatsApp do Rosa Negra"><svg class="ic" aria-hidden="true"><use href="#i-wa"/></svg></a>
 <a class="insta" href="https://www.instagram.com/espacodebelezarosanegra/" aria-label="Instagram do Rosa Negra"><svg class="ic" aria-hidden="true"><use href="#i-ig"/></svg></a>
 <a class="botao" href="https://wa.me/5531999626577?text=Oi!%20Quero%20agendar%20um%20hor%C3%A1rio."><svg class="ic" aria-hidden="true"><use href="#i-wa"/></svg>Agendar</a>
 <button class="abre" id="abre" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu"><svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path id="traco" d="M2 8h20M2 16h20"/></svg></button>
@@ -157,13 +163,16 @@ body{padding-bottom:60px;background:linear-gradient(var(--marrom),var(--marrom))
 const topo=document.getElementById('topo'),abre=document.getElementById('abre'),traco=document.getElementById('traco');
 const muda=a=>{topo.classList.toggle('aberto',a);abre.setAttribute('aria-expanded',a);abre.setAttribute('aria-label',a?'Fechar menu':'Abrir menu');traco.setAttribute('d',a?'M5 5l14 14M19 5L5 19':'M2 8h20M2 16h20')};
 abre.addEventListener('click',()=>muda(!topo.classList.contains('aberto')));
-document.getElementById('menu').addEventListener('click',e=>{if(e.target.closest('a'))muda(false)});
+const sub=document.getElementById('sub');
+document.addEventListener('click',e=>{if(e.target.closest('#menu a')){muda(false);sub.open=false}else if(!e.target.closest('#sub'))sub.open=false});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&sub.open){sub.open=false;if(!topo.classList.contains('aberto'))sub.firstElementChild.focus()}});
 const flu=document.querySelector('.flutua'),conv=document.querySelector('.convida'),wa0=flu.href;
 new IntersectionObserver(([e])=>flu.classList.toggle('some',e.isIntersecting||e.boundingClientRect.top<0)).observe(conv);
 const bs=[...document.querySelectorAll('.filtros button')],ob=[...document.querySelectorAll('.obra')],fil=document.querySelector('.filtros');
 const filtra=(f,rola)=>{bs.forEach(b=>{const s=b.dataset.f===f;b.setAttribute('aria-pressed',s);if(s)fil.scrollTo({left:b.offsetLeft-fil.clientWidth/2+b.offsetWidth/2,behavior:'smooth'})});ob.forEach(o=>o.hidden=f!=='todos'&&o.id!==f);const at=f!=='todos'&&document.getElementById(f);flu.href=at?at.querySelector('.quero').href:wa0;if(rola){const y=fil.previousElementSibling;scrollTo({top:y.offsetTop+y.offsetHeight-topo.offsetHeight,behavior:'instant'})}};
 if(fil)bs.forEach(b=>b.addEventListener('click',()=>{filtra(b.dataset.f,true);history.replaceState(null,'',b.dataset.f==='todos'?location.pathname:'#'+b.dataset.f)}));
 const ini=fil?location.hash.slice(1):'';if(fil&&ini&&ob.some(o=>o.id===ini))filtra(ini,true);
+if(fil)addEventListener('hashchange',()=>{const f=location.hash.slice(1);if(ob.some(o=>o.id===f))filtra(f,true)});
 const d=document.getElementById('ampliada'),fo=d.querySelector('img'),n=d.querySelector('.conta'),ag=d.querySelector('.agenda');let l=[],i=0;
 const mostra=k=>{i=(k+l.length)%l.length;fo.src=l[i].href;fo.alt=l[i].querySelector('img').alt;n.textContent=(i+1)+' de '+l.length;const p=new Image;p.src=l[(i+1)%l.length].href};
 document.querySelectorAll('.mosaico').forEach(m=>m.addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;e.preventDefault();l=[...m.querySelectorAll('a')];ag.href=(m.parentElement.querySelector('.quero')||document.querySelector('.topo .botao')).href;mostra(l.indexOf(a));d.showModal()}));
