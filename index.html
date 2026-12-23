@@ -356,7 +356,7 @@ footer small{flex-basis:100%;font-size:15px;line-height:1.5}
 <style>
 .barra{display:none}
 @media(max-width:640px){
-.barra{position:fixed;z-index:4;inset:auto 0 0;display:grid;grid-template-columns:1.35fr 1fr;transform:translateY(100%);visibility:hidden;transition:transform .25s ease,visibility .25s}
+.barra{position:fixed;z-index:4;inset:auto 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));transform:translateY(100%);visibility:hidden;transition:transform .25s ease,visibility .25s}
 .barra.vem{transform:none;visibility:visible}
 .barra a{display:flex;align-items:center;justify-content:center;gap:10px;min-height:60px;font-weight:400;text-decoration:none;background:var(--ferrugem);color:var(--cru)}
 .barra a+a{background:var(--marrom)}
